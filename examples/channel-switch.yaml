@@ -1,0 +1,32 @@
+# Als Home-Assistant-Paket einbinden. Slugs unten ersetzen.
+input_boolean:
+  aiostreams_nightly:
+    name: AIOStreams Nightly
+    icon: mdi:flask
+
+automation:
+  - id: aiostreams_channel_switch
+    alias: AIOStreams Kanal wechseln
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.aiostreams_nightly
+        to: "on"
+      - trigger: state
+        entity_id: input_boolean.aiostreams_nightly
+        to: "off"
+      - trigger: homeassistant
+        event: start
+    variables:
+      stable_slug: REPLACE_WITH_STABLE_SLUG
+      nightly_slug: REPLACE_WITH_NIGHTLY_SLUG
+      selected: "{{ nightly_slug if is_state('input_boolean.aiostreams_nightly', 'on') else stable_slug }}"
+      other: "{{ stable_slug if is_state('input_boolean.aiostreams_nightly', 'on') else nightly_slug }}"
+    actions:
+      - action: hassio.app_stop
+        continue_on_error: true
+        data:
+          addon: "{{ other }}"
+      - action: hassio.app_start
+        data:
+          addon: "{{ selected }}"
