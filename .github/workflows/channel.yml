@@ -1,0 +1,46 @@
+name: Update AIOStreams channel
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel to follow
+        required: true
+        default: current
+        type: choice
+        options:
+          - current
+          - stable
+          - nightly
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aiostreams-channel
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Update pinned image and add-on version
+        env:
+          CHANNEL: ${{ inputs.channel || 'current' }}
+        run: node tools/update-channel.mjs --channel "$CHANNEL" --apply
+      - name: Commit update
+        run: |
+          if git diff --quiet; then
+            echo "No update needed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channel.json aiostreams
+          git commit -m "Update AIOStreams add-on channel"
+          git push origin "HEAD:$GITHUB_REF"
