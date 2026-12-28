@@ -55,12 +55,26 @@ const image = /FROM ghcr\.io\/viren070\/aiostreams:[^\s]+/;
 if (!image.test(docker)) throw new Error('Image reference missing');
 const changelog = await read('aiostreams/CHANGELOG.md');
 if (!changelog.startsWith('# Changelog')) throw new Error('Invalid changelog');
+const rootChangelog = await read('CHANGELOG.md');
+if (!rootChangelog.startsWith('# Changelog')) throw new Error('Invalid root changelog');
+const readme = await read('README.md');
+const statusBlock = /<!-- release-status:start -->[\s\S]*?<!-- release-status:end -->/;
+if (!statusBlock.test(readme)) throw new Error('Release status block missing');
 console.log(version + ': ' + state.channel + ' ' + state.tag + ' -> ' + channel + ' ' + tag);
 if (!apply) process.exit(0);
+const change = channel === state.channel
+  ? 'Update ' + channel + ': AIOStreams ' + state.tag + ' → ' + tag + '.'
+  : 'Wechsel von ' + state.channel + ' (' + state.tag + ') zu ' + channel + ' (' + tag + ').';
+const entry = '# Changelog\n\n## ' + version + '\n\n- ' + change + '\n\n';
+const status = '<!-- release-status:start -->\n'
+  + '| Komponente | Version |\n| --- | --- |\n'
+  + '| Kanal | ' + (channel === 'stable' ? 'Stable' : 'Nightly') + ' |\n'
+  + '| AIOStreams | `' + tag + '` |\n'
+  + '| HAOS-Add-on | `' + version + '` |\n'
+  + '<!-- release-status:end -->';
 await write('aiostreams/Dockerfile', docker.replace(image, 'FROM ghcr.io/viren070/aiostreams:' + tag));
 await write('aiostreams/config.yaml', config.replace(versionMatch[0], 'version: "' + version + '"'));
-await write('aiostreams/CHANGELOG.md', changelog.replace(
-  /^# Changelog\s*/,
-  '# Changelog\n\n## ' + version + '\n\n- Switch to ' + channel + ': AIOStreams ' + tag + '.\n\n'
-));
+await write('aiostreams/CHANGELOG.md', changelog.replace(/^# Changelog\s*/, entry));
+await write('CHANGELOG.md', rootChangelog.replace(/^# Changelog\s*/, entry));
+await write('README.md', readme.replace(statusBlock, status));
 await write('channel.json', JSON.stringify({ channel, tag }, null, 2) + '\n');

@@ -2,6 +2,18 @@
 
 Ein einzelnes Add-on mit dem Slug `aiostreams`, Port **3000** und einem persistenten Datenverzeichnis. Basis ist [Ben Kellys AIOStreams-Add-on](https://github.com/benkelly/ha-addons/tree/main/aiostreams), das das [offizielle AIOStreams-Image](https://github.com/Viren070/AIOStreams) verwendet.
 
+## Aktueller Stand
+
+<!-- release-status:start -->
+| Komponente | Version |
+| --- | --- |
+| Kanal | Stable |
+| AIOStreams | `v2.39.3` |
+| HAOS-Add-on | `1.0.0` |
+<!-- release-status:end -->
+
+Die Angaben werden bei jedem Kanal- oder Versionswechsel automatisch aktualisiert. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
+
 ## Installation
 
 1. Den Inhalt dieses Ordners als eigenes GitHub-Repository veröffentlichen. `repository.yaml` liegt im Stammverzeichnis.
