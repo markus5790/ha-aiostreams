@@ -7,9 +7,9 @@ Ein einzelnes Add-on mit dem Slug `aiostreams`, Port **3000** und einem persiste
 <!-- release-status:start -->
 | Komponente | Version |
 | --- | --- |
-| Kanal | Stable |
-| AIOStreams | `v2.39.3` |
-| HAOS-Add-on | `1.0.0` |
+| Kanal | Nightly |
+| AIOStreams | `2026.12.28.1555-nightly` |
+| HAOS-Add-on | `1.0.1` |
 <!-- release-status:end -->
 
 Die Angaben werden bei jedem Kanal- oder Versionswechsel automatisch aktualisiert. Alle Änderungen stehen im [Changelog](CHANGELOG.md).
