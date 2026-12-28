@@ -16,10 +16,9 @@ Die Angaben werden bei jedem Kanal- oder Versionswechsel automatisch aktualisier
 
 ## Installation
 
-1. Den Inhalt dieses Ordners als eigenes GitHub-Repository veröffentlichen. `repository.yaml` liegt im Stammverzeichnis.
-2. Die Repository-URL in Home Assistant unter Einstellungen → Add-ons → Add-on-Store → Repositories hinzufügen.
-3. AIOStreams installieren. In der Konfiguration `BASE_URL` auf die erreichbare Adresse setzen, beispielsweise `http://homeassistant.local:3000`.
-4. Add-on starten. Die übrigen Optionen entsprechen der Vorlage.
+1. Die Repository-URL in Home Assistant unter Einstellungen → Add-ons → Add-on-Store → Repositories hinzufügen.
+2. AIOStreams installieren. In der Konfiguration `BASE_URL` auf die erreichbare Adresse setzen, beispielsweise `http://homeassistant.local:3000`.
+3. Add-on starten. Die übrigen Optionen entsprechen der Vorlage.
 
 ## Stable und Nightly wechseln
 
