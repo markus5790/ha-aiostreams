@@ -8,8 +8,8 @@ Ein einzelnes Add-on mit dem Slug `aiostreams`, Port **3000** und einem persiste
 | Komponente | Version |
 | --- | --- |
 | Kanal | Nightly |
-| AIOStreams | `2026.12.28.1923-nightly` |
-| HAOS-Add-on | `1.0.2` |
+| AIOStreams | `2026.12.31.2019-nightly` |
+| HAOS-Add-on | `1.0.3` |
 <!-- release-status:end -->
 
 Die Angaben werden bei jedem Kanal- oder Versionswechsel automatisch aktualisiert. Alle Änderungen stehen im [Changelog](CHANGELOG.md).

@@ -3,7 +3,7 @@
 # official jq image instead of installing one.
 FROM ghcr.io/jqlang/jq:1.8.1 AS jq
 
-FROM ghcr.io/viren070/aiostreams:2026.12.28.1923-nightly
+FROM ghcr.io/viren070/aiostreams:2026.12.31.2019-nightly
 
 COPY --from=jq /jq /usr/local/bin/jq
 COPY ensure-secret-key.js /ensure-secret-key.js
